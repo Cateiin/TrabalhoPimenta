@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="NebulaDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Constelacao">
+          <Key>
+            <PropertyRef Name="IdConstelacao" />
+          </Key>
+          <Property Name="IdConstelacao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descricao" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Estrela">
+          <Key>
+            <PropertyRef Name="IdEstrela" />
+          </Key>
+          <Property Name="IdEstrela" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Magnitude" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="DistanciaAnosLuz" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="IdConstelacao" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Estrela__IdConst__38996AB5">
+          <End Role="Constelacao" Type="Self.Constelacao" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Estrela" Type="Self.Estrela" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Constelacao">
+              <PropertyRef Name="IdConstelacao" />
+            </Principal>
+            <Dependent Role="Estrela">
+              <PropertyRef Name="IdConstelacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NebulaDBModelStoreContainer">
+          <EntitySet Name="Constelacao" EntityType="Self.Constelacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Estrela" EntityType="Self.Estrela" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Estrela__IdConst__38996AB5" Association="Self.FK__Estrela__IdConst__38996AB5">
+            <End Role="Constelacao" EntitySet="Constelacao" />
+            <End Role="Estrela" EntitySet="Estrela" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NebulaDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Constelacao">
+          <Key>
+            <PropertyRef Name="IdConstelacao" />
+          </Key>
+          <Property Name="IdConstelacao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descricao" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Estrelas" Relationship="Self.FK__Estrela__IdConst__38996AB5" FromRole="Constelacao" ToRole="Estrela" />
+        </EntityType>
+        <EntityType Name="Estrela">
+          <Key>
+            <PropertyRef Name="IdEstrela" />
+          </Key>
+          <Property Name="IdEstrela" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Magnitude" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="DistanciaAnosLuz" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="IdConstelacao" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Constelacao" Relationship="Self.FK__Estrela__IdConst__38996AB5" FromRole="Estrela" ToRole="Constelacao" />
+        </EntityType>
+        <Association Name="FK__Estrela__IdConst__38996AB5">
+          <End Role="Constelacao" Type="Self.Constelacao" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Estrela" Type="Self.Estrela" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Constelacao">
+              <PropertyRef Name="IdConstelacao" />
+            </Principal>
+            <Dependent Role="Estrela">
+              <PropertyRef Name="IdConstelacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NebulaDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Constelacaos" EntityType="Self.Constelacao" />
+          <EntitySet Name="Estrelas" EntityType="Self.Estrela" />
+          <AssociationSet Name="FK__Estrela__IdConst__38996AB5" Association="Self.FK__Estrela__IdConst__38996AB5">
+            <End Role="Constelacao" EntitySet="Constelacaos" />
+            <End Role="Estrela" EntitySet="Estrelas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NebulaDBModelStoreContainer" CdmEntityContainer="NebulaDBEntities">
+          <EntitySetMapping Name="Constelacaos">
+            <EntityTypeMapping TypeName="NebulaDBModel.Constelacao">
+              <MappingFragment StoreEntitySet="Constelacao">
+                <ScalarProperty Name="IdConstelacao" ColumnName="IdConstelacao" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="Descricao" ColumnName="Descricao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Estrelas">
+            <EntityTypeMapping TypeName="NebulaDBModel.Estrela">
+              <MappingFragment StoreEntitySet="Estrela">
+                <ScalarProperty Name="IdEstrela" ColumnName="IdEstrela" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="Magnitude" ColumnName="Magnitude" />
+                <ScalarProperty Name="DistanciaAnosLuz" ColumnName="DistanciaAnosLuz" />
+                <ScalarProperty Name="IdConstelacao" ColumnName="IdConstelacao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

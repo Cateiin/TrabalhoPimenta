@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NebulaDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Constelacao">
+    <Key>
+      <PropertyRef Name="IdConstelacao" />
+    </Key>
+    <Property Name="IdConstelacao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Descricao" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Estrelas" Relationship="Self.FK__Estrela__IdConst__38996AB5" FromRole="Constelacao" ToRole="Estrela" />
+  </EntityType>
+  <EntityType Name="Estrela">
+    <Key>
+      <PropertyRef Name="IdEstrela" />
+    </Key>
+    <Property Name="IdEstrela" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Magnitude" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="DistanciaAnosLuz" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="IdConstelacao" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Constelacao" Relationship="Self.FK__Estrela__IdConst__38996AB5" FromRole="Estrela" ToRole="Constelacao" />
+  </EntityType>
+  <Association Name="FK__Estrela__IdConst__38996AB5">
+    <End Role="Constelacao" Type="Self.Constelacao" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Estrela" Type="Self.Estrela" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Constelacao">
+        <PropertyRef Name="IdConstelacao" />
+      </Principal>
+      <Dependent Role="Estrela">
+        <PropertyRef Name="IdConstelacao" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NebulaDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Constelacaos" EntityType="Self.Constelacao" />
+    <EntitySet Name="Estrelas" EntityType="Self.Estrela" />
+    <AssociationSet Name="FK__Estrela__IdConst__38996AB5" Association="Self.FK__Estrela__IdConst__38996AB5">
+      <End Role="Constelacao" EntitySet="Constelacaos" />
+      <End Role="Estrela" EntitySet="Estrelas" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

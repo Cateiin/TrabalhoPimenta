@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NebulaDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Constelacao">
+    <Key>
+      <PropertyRef Name="IdConstelacao" />
+    </Key>
+    <Property Name="IdConstelacao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Descricao" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="Estrela">
+    <Key>
+      <PropertyRef Name="IdEstrela" />
+    </Key>
+    <Property Name="IdEstrela" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nome" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Magnitude" Type="decimal" Precision="5" Scale="2" />
+    <Property Name="DistanciaAnosLuz" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="IdConstelacao" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__Estrela__IdConst__38996AB5">
+    <End Role="Constelacao" Type="Self.Constelacao" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Estrela" Type="Self.Estrela" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Constelacao">
+        <PropertyRef Name="IdConstelacao" />
+      </Principal>
+      <Dependent Role="Estrela">
+        <PropertyRef Name="IdConstelacao" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NebulaDBModelStoreContainer">
+    <EntitySet Name="Constelacao" EntityType="Self.Constelacao" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Estrela" EntityType="Self.Estrela" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Estrela__IdConst__38996AB5" Association="Self.FK__Estrela__IdConst__38996AB5">
+      <End Role="Constelacao" EntitySet="Constelacao" />
+      <End Role="Estrela" EntitySet="Estrela" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

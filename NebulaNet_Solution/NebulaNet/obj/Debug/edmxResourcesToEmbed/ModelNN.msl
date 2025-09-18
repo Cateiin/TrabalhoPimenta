@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="NebulaDBModelStoreContainer" CdmEntityContainer="NebulaDBEntities">
+    <EntitySetMapping Name="Constelacaos">
+      <EntityTypeMapping TypeName="NebulaDBModel.Constelacao">
+        <MappingFragment StoreEntitySet="Constelacao">
+          <ScalarProperty Name="IdConstelacao" ColumnName="IdConstelacao" />
+          <ScalarProperty Name="Nome" ColumnName="Nome" />
+          <ScalarProperty Name="Descricao" ColumnName="Descricao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Estrelas">
+      <EntityTypeMapping TypeName="NebulaDBModel.Estrela">
+        <MappingFragment StoreEntitySet="Estrela">
+          <ScalarProperty Name="IdEstrela" ColumnName="IdEstrela" />
+          <ScalarProperty Name="Nome" ColumnName="Nome" />
+          <ScalarProperty Name="Magnitude" ColumnName="Magnitude" />
+          <ScalarProperty Name="DistanciaAnosLuz" ColumnName="DistanciaAnosLuz" />
+          <ScalarProperty Name="IdConstelacao" ColumnName="IdConstelacao" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
